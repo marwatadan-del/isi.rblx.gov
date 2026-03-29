@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISI — Covert Actions Division | Application Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:    #07080a;
+    --ink:      #0e1010;
+    --panel:    #111312;
+    --border:   #252b24;
+    --border2:  #1c201b;
+    --green:    #2a5525;
+    --green-lt: #3a7232;
+    --green-dk: #172f14;
+    --gold:     #b8962e;
+    --gold-lt:  #d0aa46;
+    --text:     #c2c9be;
+    --text-dim: #60706a;
+    --text-bright: #e4ebe0;
+    --cream:    #f0ead8;
+    --red:      #7a1a1a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Subtle noise grain */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    opacity:0.018;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999;
+  }
+
+  /* ── HEADER ── */
+  header { position:fixed; top:0; left:0; right:0; z-index:200; }
+
+  .header-top {
+    background: var(--green-dk);
+    border-bottom: 2px solid var(--gold);
+    padding: 5px 52px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .header-top span {
+    font-family:'Courier Prime',monospace;
+    font-size:9.5px; letter-spacing:2.5px;
+    color:var(--gold); text-transform:uppercase;
+  }
+
+  .header-main {
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+    padding: 0 52px;
+    height: 70px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+
+  .nav-brand { display:flex; align-items:center; gap:14px; }
+  .nav-logo-ring {
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--gold);
+    overflow:hidden; flex-shrink:0;
+    box-shadow: 0 0 0 3px rgba(184,150,46,0.1);
+  }
+  .nav-logo-ring img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .nav-wordmark h1 {
+    font-family:'Oswald',sans-serif;
+    font-size:19px; font-weight:600;
+    letter-spacing:5px; color:var(--text-bright); line-height:1;
+  }
+  .nav-wordmark span {
+    font-family:'Courier Prime',monospace;
+    font-size:8.5px; letter-spacing:3px;
+    color:var(--text-dim); display:block; margin-top:3px; text-transform:uppercase;
+  }
+
+  nav ul { list-style:none; display:flex; gap:34px; align-items:center; }
+  nav a {
+    font-family:'Oswald',sans-serif; font-size:11.5px;
+    font-weight:400; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--text-dim); text-decoration:none; transition:color .2s;
+  }
+  nav a:hover { color:var(--gold); }
+  .nav-cta {
+    background:var(--green); color:var(--cream)!important;
+    padding:8px 24px; border:1px solid var(--green-lt);
+    font-size:11px!important; letter-spacing:2px!important;
+    transition:background .2s, box-shadow .2s !important;
+  }
+  .nav-cta:hover { background:var(--green-lt)!important; color:#fff!important; box-shadow:0 2px 16px rgba(42,85,37,.35)!important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: 150px 48px 80px;
+    text-align:center; position:relative;
+    border-bottom:1px solid var(--border);
+  }
+  .hero-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse 65% 55% at 50% 58%, rgba(42,85,37,.09) 0%, transparent 68%);
+  }
+  /* Document frame lines */
+  .hero-frame {
+    position:absolute;
+    top:100px; left:44px; right:44px; bottom:44px;
+    border:1px solid rgba(37,43,36,.7); pointer-events:none;
+  }
+  .hero-frame::before {
+    content:'';
+    position:absolute;
+    top:6px; left:6px; right:6px; bottom:6px;
+    border:1px solid rgba(37,43,36,.35);
+  }
+
+  .hero-classify {
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--red); padding:5px 20px;
+    margin-bottom:36px;
+    font-family:'Courier Prime',monospace;
+    font-size:9.5px; letter-spacing:3px; color:#904040; text-transform:uppercase;
+    position:relative; z-index:2;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-classify::before, .hero-classify::after { content:'◆'; font-size:6px; color:var(--red); }
+
+  .hero-seal {
+    width:148px; height:148px; border-radius:50%;
+    border:2px solid var(--gold);
+    box-shadow: 0 0 0 7px rgba(184,150,46,.06), 0 0 0 14px rgba(42,85,37,.05), 0 10px 50px rgba(0,0,0,.7);
+    overflow:hidden; margin-bottom:32px;
+    position:relative; z-index:2;
+    animation: sealIn 1.4s ease both;
+  }
+  .hero-seal img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  @keyframes sealIn { from{opacity:0;transform:scale(.82)} to{opacity:1;transform:scale(1)} }
+  @keyframes fadeUp  { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-ref {
+    font-family:'Courier Prime',monospace; font-size:10px;
+    letter-spacing:2px; color:var(--text-dim); margin-bottom:18px;
+    position:relative; z-index:2;
+    animation:fadeUp 1s .15s ease both;
+  }
+
+  .hero-title {
+    font-family:'Oswald',sans-serif;
+    font-size:clamp(36px,6.5vw,78px);
+    font-weight:600; letter-spacing:6px;
+    color:var(--text-bright); line-height:1.03; margin-bottom:10px;
+    position:relative; z-index:2;
+    animation:fadeUp 1s .25s ease both;
+  }
+
+  .hero-sub {
+    font-family:'Oswald',sans-serif;
+    font-size:clamp(12px,1.8vw,16px); font-weight:300;
+    letter-spacing:9px; color:var(--gold); text-transform:uppercase; margin-bottom:28px;
+    position:relative; z-index:2;
+    animation:fadeUp 1s .35s ease both;
+  }
+
+  .ornament {
+    display:flex; align-items:center; gap:14px; justify-content:center;
+    margin-bottom:28px; position:relative; z-index:2;
+    animation:fadeUp 1s .45s ease both;
+  }
+  .ornament span { color:var(--gold); font-size:13px; }
+  .ornament::before, .ornament::after {
+    content:''; width:70px; height:1px;
+    background:linear-gradient(to right,transparent,var(--gold));
+  }
+  .ornament::after { background:linear-gradient(to left,transparent,var(--gold)); }
+
+  .hero-desc {
+    max-width:560px; font-size:17px; line-height:1.85;
+    color:var(--text-dim); font-style:italic; margin-bottom:44px;
+    position:relative; z-index:2;
+    animation:fadeUp 1s .55s ease both;
+  }
+
+  .hero-cta {
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    position:relative; z-index:2;
+    animation:fadeUp 1s .65s ease both;
+  }
+  .btn-primary {
+    background:var(--green); color:var(--cream);
+    padding:13px 46px; font-family:'Oswald',sans-serif;
+    font-size:12.5px; font-weight:500; letter-spacing:3px; text-transform:uppercase;
+    text-decoration:none; border:1px solid var(--green-lt); display:inline-block;
+    transition:all .2s;
+  }
+  .btn-primary:hover { background:var(--green-lt); color:#fff; box-shadow:0 4px 22px rgba(42,85,37,.35); }
+  .btn-ghost {
+    background:transparent; color:var(--text);
+    padding:12px 40px; font-family:'Oswald',sans-serif;
+    font-size:12.5px; font-weight:400; letter-spacing:3px; text-transform:uppercase;
+    text-decoration:none; border:1px solid var(--border); display:inline-block;
+    transition:all .2s;
+  }
+  .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* ── SECTIONS ── */
+  .section-wrap { max-width:1060px; margin:0 auto; padding:90px 52px; }
+  hr.divider { border:none; border-top:1px solid var(--border); width:100%; }
+
+  .section-eyebrow {
+    display:flex; align-items:center; gap:12px;
+    font-family:'Courier Prime',monospace; font-size:9.5px;
+    letter-spacing:3.5px; color:var(--green-lt); text-transform:uppercase; margin-bottom:10px;
+  }
+  .section-eyebrow::before { content:''; width:22px; height:1px; background:var(--green-lt); }
+
+  .section-title {
+    font-family:'Oswald',sans-serif;
+    font-size:clamp(24px,3.8vw,40px); font-weight:600;
+    letter-spacing:3px; color:var(--text-bright); text-transform:uppercase;
+    border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:44px;
+  }
+  .section-title span { color:var(--gold); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:1px; background:var(--border2);
+    border:1px solid var(--border2); margin-bottom:1px;
+  }
+  .about-card {
+    background:var(--panel); padding:34px 30px; position:relative;
+    transition:background .2s;
+  }
+  .about-card:hover { background:#131715; }
+  .about-card::before {
+    content:''; position:absolute; top:0; left:0;
+    width:3px; height:100%; background:var(--green);
+  }
+  .about-card h3 {
+    font-family:'Oswald',sans-serif; font-size:13px; font-weight:500;
+    letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:12px;
+  }
+  .about-card p { font-size:15px; line-height:1.8; color:var(--text-dim); }
+
+  .stats-row {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1px; background:var(--border2); border:1px solid var(--border2);
+  }
+  .stat-cell { background:var(--ink); padding:26px 18px; text-align:center; }
+  .stat-val {
+    font-family:'Oswald',sans-serif; font-size:34px; font-weight:600;
+    color:var(--green-lt); letter-spacing:2px; line-height:1; margin-bottom:5px;
+  }
+  .stat-lbl {
+    font-family:'Courier Prime',monospace; font-size:8.5px;
+    letter-spacing:2px; color:var(--text-dim); text-transform:uppercase;
+  }
+
+  /* ── WINGS ── */
+  .wings-list { display:flex; flex-direction:column; gap:1px; background:var(--border2); border:1px solid var(--border2); }
+  .wing-row {
+    background:var(--panel); display:grid;
+    grid-template-columns:200px 1fr 110px;
+    transition:background .2s;
+  }
+  .wing-row:hover { background:#131715; }
+
+  .wing-index {
+    background:rgba(23,47,20,.6); border-right:1px solid var(--border2);
+    padding:26px 22px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .wing-index .code {
+    font-family:'Courier Prime',monospace; font-size:9.5px;
+    letter-spacing:2px; color:var(--gold); text-transform:uppercase;
+  }
+  .wing-index .name {
+    font-family:'Oswald',sans-serif; font-size:13.5px; font-weight:500;
+    letter-spacing:1px; color:var(--text-bright); line-height:1.3;
+  }
+
+  .wing-body { padding:22px 26px; border-right:1px solid var(--border2); }
+  .wing-body p { font-size:13.5px; line-height:1.75; color:var(--text-dim); margin-bottom:12px; }
+
+  .tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .tag {
+    font-family:'Courier Prime',monospace; font-size:8.5px;
+    letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--green-lt); border:1px solid var(--green-dk);
+    padding:2px 8px; background:rgba(42,85,37,.08);
+  }
+
+  .wing-cl {
+    padding:22px 14px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+  }
+  .cl-lbl { font-family:'Courier Prime',monospace; font-size:8px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; margin-bottom:5px; }
+  .cl-val { font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; letter-spacing:2px; color:var(--gold); }
+
+  /* ── REQUIREMENTS ── */
+  .req-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border2); border:1px solid var(--border2); }
+  .req-panel { background:var(--panel); padding:34px 30px; }
+  .req-panel h3 {
+    font-family:'Oswald',sans-serif; font-size:13px; font-weight:500;
+    letter-spacing:3px; text-transform:uppercase; color:var(--text-bright);
+    margin-bottom:22px; padding-bottom:12px; border-bottom:1px solid var(--border);
+  }
+  .req-panel ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+  .req-panel li {
+    font-size:14px; line-height:1.6; color:var(--text-dim);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .req-panel li::before { content:'—'; color:var(--green-lt); font-weight:700; flex-shrink:0; margin-top:2px; }
+
+  /* ── PIPELINE ── */
+  .pipeline { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border2); border:1px solid var(--border2); }
+  .pipeline-step { background:var(--panel); padding:26px 18px; position:relative; transition:background .2s; }
+  .pipeline-step:hover { background:#131715; }
+  .step-n { font-family:'Oswald',sans-serif; font-size:40px; font-weight:700; color:rgba(42,85,37,.18); line-height:1; margin-bottom:8px; }
+  .step-title { font-family:'Oswald',sans-serif; font-size:12.5px; font-weight:500; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:7px; }
+  .step-desc { font-size:13px; line-height:1.65; color:var(--text-dim); }
+
+  /* ── FORM ── */
+  .form-container {
+    background:var(--panel); border:1px solid var(--border); padding:52px 50px; position:relative;
+  }
+  .form-container::before { content:'OFFICIAL USE ONLY'; position:absolute; top:18px; right:26px; font-family:'Courier Prime',monospace; font-size:8.5px; letter-spacing:3px; color:var(--border); text-transform:uppercase; }
+  .form-container::after { content:''; position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(to right,var(--green),var(--gold),var(--green)); }
+
+  .form-doc-header {
+    display:flex; align-items:center; gap:22px;
+    margin-bottom:38px; padding-bottom:26px; border-bottom:2px solid var(--border);
+  }
+  .form-seal {
+    width:70px; height:70px; border-radius:50%;
+    border:1px solid var(--gold); overflow:hidden; flex-shrink:0;
+  }
+  .form-seal img { width:100%; height:100%; object-fit:cover; }
+  .form-doc-meta h2 {
+    font-family:'Oswald',sans-serif; font-size:19px; font-weight:600;
+    letter-spacing:4px; color:var(--text-bright); text-transform:uppercase; margin-bottom:4px;
+  }
+  .form-doc-meta p { font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; line-height:1.7; }
+  .form-doc-meta p span { color:var(--gold); }
+
+  .fsec {
+    font-family:'Oswald',sans-serif; font-size:10.5px; font-weight:500;
+    letter-spacing:3px; color:var(--green-lt); text-transform:uppercase;
+    margin:28px 0 16px; display:flex; align-items:center; gap:10px;
+  }
+  .fsec::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
+  .form-group label { font-family:'Courier Prime',monospace; font-size:8.5px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background:rgba(0,0,0,.35); border:none;
+    border-bottom:1px solid var(--green-dk);
+    border-left:1px solid var(--border2);
+    color:var(--text-bright); padding:11px 13px;
+    font-family:'EB Garamond',serif; font-size:16px;
+    outline:none; transition:border-color .2s, background .2s; width:100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-bottom-color:var(--green-lt); border-left-color:var(--green-dk); background:rgba(42,85,37,.06); }
+  .form-group select option { background:var(--ink); color:var(--text-bright); }
+  .form-group textarea { resize:vertical; min-height:96px; line-height:1.6; }
+
+  .form-footer {
+    margin-top:38px; padding-top:26px; border-top:1px solid var(--border);
+    display:flex; align-items:flex-start; justify-content:space-between; gap:36px;
+  }
+  .form-notice {
+    font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:.5px;
+    color:var(--text-dim); line-height:1.75; max-width:360px;
+    border-left:2px solid var(--green-dk); padding-left:14px;
+  }
+  .btn-submit {
+    background:var(--green); color:var(--cream);
+    padding:14px 52px; font-family:'Oswald',sans-serif;
+    font-size:12.5px; font-weight:500; letter-spacing:4px; text-transform:uppercase;
+    border:1px solid var(--green-lt); cursor:pointer; transition:all .2s; flex-shrink:0;
+  }
+  .btn-submit:hover { background:var(--green-lt); box-shadow:0 4px 22px rgba(42,85,37,.4); }
+
+  /* ── FOOTER ── */
+  footer { border-top:2px solid var(--green-dk); background:var(--ink); }
+  .footer-inner {
+    max-width:1060px; margin:0 auto; padding:34px 52px;
+    display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:36px;
+  }
+  .footer-seal { width:46px; height:46px; border-radius:50%; border:1px solid var(--green-dk); overflow:hidden; opacity:.5; }
+  .footer-seal img { width:100%; height:100%; object-fit:cover; }
+  .footer-text { font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:1.5px; color:var(--text-dim); line-height:1.9; }
+  .footer-cl { font-family:'Courier Prime',monospace; font-size:9.5px; letter-spacing:2px; color:#6a2a2a; text-align:right; line-height:1.9; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:820px){
+    .header-top,.header-main{ padding-left:20px; padding-right:20px; }
+    nav ul{ display:none; }
+    .section-wrap{ padding:60px 22px; }
+    .about-grid,.req-grid{ grid-template-columns:1fr; }
+    .stats-row{ grid-template-columns:1fr 1fr; }
+    .wing-row{ grid-template-columns:1fr; }
+    .wing-cl{ flex-direction:row; justify-content:flex-start; gap:12px; border-top:1px solid var(--border2); }
+    .pipeline{ grid-template-columns:1fr 1fr; }
+    .form-container{ padding:30px 22px; }
+    .form-row{ grid-template-columns:1fr; }
+    .form-footer{ flex-direction:column; }
+    .footer-inner{ grid-template-columns:1fr; text-align:center; }
+    .footer-seal{ margin:0 auto; }
+    .footer-cl{ text-align:center; }
+    .hero-frame{ display:none; }
+    .hero{ padding:130px 22px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-top">
+    <span>Islamic Republic of Pakistan — Inter-Services Intelligence</span>
+    <span>Restricted Access · Authorised Personnel Only</span>
+  </div>
+  <div class="header-main">
+    <div class="nav-brand">
+      <div class="nav-logo-ring">
+        <img src="isi-seal.png" alt="ISI Seal">
+      </div>
+      <div class="nav-wordmark">
+        <h1>ISI</h1>
+        <span>Covert Actions Division</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#wings">Wings</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#apply" class="nav-cta">Apply Now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-frame"></div>
+
+  <div class="hero-classify">Top Secret / SCI &nbsp;—&nbsp; Covert Actions Division Portal</div>
+
+  <div class="hero-seal">
+    <img src="isi-seal.png" alt="ISI Seal">
+  </div>
+
+  <div class="hero-ref">REF: ISI-CAD/APP/TS-01 &nbsp;·&nbsp; PORTAL STATUS: ACTIVE</div>
+
+  <h1 class="hero-title">Covert Actions<br>Division</h1>
+  <div class="hero-sub">Inter-Services Intelligence · Pakistan</div>
+
+  <div class="ornament"><span>✦</span></div>
+
+  <p class="hero-desc">
+    Pakistan's foremost clandestine instrument. The Covert Actions Division operates beyond the reach of ordinary governance — in the spaces between states, where shadows decide outcomes.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#apply" class="btn-primary">Submit Application</a>
+    <a href="#about" class="btn-ghost">Read Briefing</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-eyebrow">01 — Overview</div>
+    <div class="section-title">About the <span>ISI</span></div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Establishment</h3>
+        <p>The Inter-Services Intelligence was formally established in 1948 following Pakistani independence. What began as an inter-branch coordination body evolved into one of the most powerful intelligence agencies on earth. The Covert Actions Division represents its most elite and clandestine tier — within this MILSIM context, the pinnacle of the Pakistani defence apparatus.</p>
+      </div>
+      <div class="about-card">
+        <h3>Mandate</h3>
+        <p>The CAD's mandate spans foreign intelligence collection, counter-intelligence operations, counter-terrorism, and sensitive covert action missions. Operators handle tasks that are deniable by design — high-priority, high-consequence, and beyond the reach of conventional forces. Every mission is authorised at the highest level.</p>
+      </div>
+      <div class="about-card">
+        <h3>Command Structure</h3>
+        <p>ISI is headed by a Director General holding the rank of Lieutenant General, directly accountable to the Prime Minister. The Covert Actions Division operates beneath the DG under a separate chain of command with enhanced operational autonomy. Wing commanders hold equivalent seniority to brigadier-level officers.</p>
+      </div>
+      <div class="about-card">
+        <h3>Operational Doctrine</h3>
+        <p>Strategic ambiguity is doctrine. ISI never confirms nor denies operational involvement. Operators maintain minimal footprint, achieve objectives through precision rather than mass, and sustain cover under all circumstances. Discipline, discretion, and unconditional loyalty to the state are the only constants.</p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-cell">
+        <div class="stat-val">1948</div>
+        <div class="stat-lbl">Established</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">T1</div>
+        <div class="stat-lbl">Classification</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">5</div>
+        <div class="stat-lbl">Operational Wings</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">CAD</div>
+        <div class="stat-lbl">Covert Actions Div</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── WINGS ── -->
+<section id="wings">
+  <div class="section-wrap">
+    <div class="section-eyebrow">02 — Structure</div>
+    <div class="section-title">Operational <span>Wings</span></div>
+
+    <div class="wings-list">
+
+      <div class="wing-row">
+        <div class="wing-index">
+          <div class="code">CAD // W-I</div>
+          <div class="name">Special Operations Wing</div>
+        </div>
+        <div class="wing-body">
+          <p>The direct action arm of the Covert Actions Division. W-I conducts targeted raids, high-value individual capture or elimination, and crisis intervention where conventional assets cannot operate. Teams are lean — typically four to six operators — trained to move fast and exit clean. All personnel are cross-qualified in CQB, explosive breaching, and hostile environment survival.</p>
+          <div class="tags">
+            <span class="tag">Direct Action</span>
+            <span class="tag">HVI Targeting</span>
+            <span class="tag">CQB</span>
+            <span class="tag">Hostage Rescue</span>
+          </div>
+        </div>
+        <div class="wing-cl">
+          <div class="cl-lbl">Clearance</div>
+          <div class="cl-val">TS/SCI</div>
+        </div>
+      </div>
+
+      <div class="wing-row">
+        <div class="wing-index">
+          <div class="code">CAD // W-II</div>
+          <div class="name">Technical Intelligence Wing</div>
+        </div>
+        <div class="wing-body">
+          <p>TECHINT and signals specialists responsible for electronic warfare, surveillance architecture, and cyber operations. W-II deploys advanced monitoring systems, intercepts communications, and delivers real-time intelligence feeds to ground elements. Operations in the cyber domain — network penetration, information denial, electronic deception — have become increasingly central to this wing's mandate.</p>
+          <div class="tags">
+            <span class="tag">SIGINT</span>
+            <span class="tag">Cyber Ops</span>
+            <span class="tag">Surveillance</span>
+            <span class="tag">ELINT</span>
+          </div>
+        </div>
+        <div class="wing-cl">
+          <div class="cl-lbl">Clearance</div>
+          <div class="cl-val">TS/SCI</div>
+        </div>
+      </div>
+
+      <div class="wing-row">
+        <div class="wing-index">
+          <div class="code">CAD // W-III</div>
+          <div class="name">Human Intelligence Wing</div>
+        </div>
+        <div class="wing-body">
+          <p>HUMINT operatives are ISI's irreplaceable ground-level assets. W-III manages agent networks, conducts deep cover infiltration, and cultivates relationships with high-value foreign contacts over months or years. Operators sustain cover identities indefinitely and operate in denied environments where no other collection method can reach. No mission succeeds without the foundation this wing provides.</p>
+          <div class="tags">
+            <span class="tag">HUMINT</span>
+            <span class="tag">Undercover Ops</span>
+            <span class="tag">Agent Networks</span>
+            <span class="tag">Infiltration</span>
+          </div>
+        </div>
+        <div class="wing-cl">
+          <div class="cl-lbl">Clearance</div>
+          <div class="cl-val">TS/SCI</div>
+        </div>
+      </div>
+
+      <div class="wing-row">
+        <div class="wing-index">
+          <div class="code">CAD // W-IV</div>
+          <div class="name">Counter-Intelligence Wing</div>
+        </div>
+        <div class="wing-body">
+          <p>W-IV protects ISI operations from penetration by foreign services. This wing investigates potential moles, conducts rigorous internal security audits, and runs double-agent programmes to channel disinformation to adversaries. Counter-intelligence operators are among the most analytically demanding roles in the Division — their work is invisible by design, and its value is often felt only in its absence.</p>
+          <div class="tags">
+            <span class="tag">Counter-Intel</span>
+            <span class="tag">Mole Hunting</span>
+            <span class="tag">Deception Ops</span>
+            <span class="tag">Security Audit</span>
+          </div>
+        </div>
+        <div class="wing-cl">
+          <div class="cl-lbl">Clearance</div>
+          <div class="cl-val">TS/SCI</div>
+        </div>
+      </div>
+
+      <div class="wing-row">
+        <div class="wing-index">
+          <div class="code">CAD // W-V</div>
+          <div class="name">Psychological Operations Wing</div>
+        </div>
+        <div class="wing-body">
+          <p>Information warfare, narrative control, and strategic influence. W-V crafts and disseminates messaging that shapes adversary decision-making, public perception, and battlefield psychology. Operating at the intersection of intelligence, media analysis, and behavioural science, this wing's operations are often the most consequential — and the hardest to attribute. All activities target external audiences exclusively.</p>
+          <div class="tags">
+            <span class="tag">PSYOP</span>
+            <span class="tag">Info Warfare</span>
+            <span class="tag">Influence Ops</span>
+            <span class="tag">Narrative Control</span>
+          </div>
+        </div>
+        <div class="wing-cl">
+          <div class="cl-lbl">Clearance</div>
+          <div class="cl-val">SECRET</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── REQUIREMENTS ── -->
+<section id="requirements">
+  <div class="section-wrap">
+    <div class="section-eyebrow">03 — Eligibility</div>
+    <div class="section-title"><span>Requirements</span> for Entry</div>
+
+    <div class="req-grid">
+      <div class="req-panel">
+        <h3>Mandatory Requirements</h3>
+        <ul>
+          <li>Active member of the MILSIM group or affiliated unit, in good standing</li>
+          <li>Minimum rank of E-4 / Corporal or equivalent across service branches</li>
+          <li>No active disciplinary actions, strikes, or pending investigations on record</li>
+          <li>A referral or endorsement from a current ISI member or officer of rank</li>
+          <li>Full agreement to comply with all ISI operational security (OPSEC) protocols</li>
+          <li>Willingness to operate within a strict command hierarchy without deviation</li>
+          <li>Demonstrated consistent activity and engagement in the group</li>
+        </ul>
+      </div>
+      <div class="req-panel">
+        <h3>Preferred Qualifications</h3>
+        <ul>
+          <li>Prior experience in a special operations or intelligence role in any MILSIM</li>
+          <li>Strong written communication; ability to produce clear after-action reports</li>
+          <li>Familiarity with covert operations doctrine and intelligence tradecraft concepts</li>
+          <li>Regular availability for scheduled operations and training exercises</li>
+          <li>Demonstrated maturity, discretion, and capacity for sustained confidentiality</li>
+          <li>Leadership experience or demonstrated ability to command a small team independently</li>
+          <li>Experience in roleplay-heavy, scenario-driven MILSIM environments</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── PIPELINE ── -->
+<section id="process">
+  <div class="section-wrap">
+    <div class="section-eyebrow">04 — Selection Pipeline</div>
+    <div class="section-title">The Selection <span>Process</span></div>
+
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-n">01</div>
+        <div class="step-title">Application</div>
+        <div class="step-desc">Submit via the portal below. All fields are mandatory. Incomplete submissions are disqualified automatically without review.</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-n">02</div>
+        <div class="step-title">Vetting</div>
+        <div class="step-desc">Background check against group records. Activity level, conduct history, and community reputation are assessed. References may be contacted.</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-n">03</div>
+        <div class="step-title">Interview</div>
+        <div class="step-desc">Shortlisted candidates attend a one-on-one interview with senior ISI personnel. Expect scenario-based and situational questioning.</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-n">04</div>
+        <div class="step-title">Assessment</div>
+        <div class="step-desc">Live operational exercise. Candidates demonstrate tactical judgement, team adaptability, and ability to perform under simulated pressure.</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-n">05</div>
+        <div class="step-title">Induction</div>
+        <div class="step-desc">Successful candidates are assigned to a wing, issued appropriate clearance, and integrated under a senior handler for an initial period.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── APPLICATION ── -->
+<section id="apply">
+  <div class="section-wrap">
+    <div class="section-eyebrow">05 — Application</div>
+    <div class="section-title">Submit <span>Application</span></div>
+
+    <div class="form-container">
+
+      <div class="form-doc-header">
+        <div class="form-seal">
+          <img src="isi-seal.png" alt="ISI Seal">
+        </div>
+        <div class="form-doc-meta">
+          <h2>Application for Entry</h2>
+          <p>Document Ref: <span>ISI-CAD/APP/2025</span></p>
+          <p>Classification: <span>TOP SECRET / SCI</span></p>
+          <p>Authority: <span>Director General, Inter-Services Intelligence</span></p>
+        </div>
+      </div>
+
+      <div class="fsec">Section A — Personal Information</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Roblox Username</label>
+          <input type="text" placeholder="e.g. OperatorPK">
+        </div>
+        <div class="form-group">
+          <label>Discord Tag</label>
+          <input type="text" placeholder="e.g. username or user#0000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Current Rank</label>
+          <input type="text" placeholder="e.g. Corporal / E-4">
+        </div>
+        <div class="form-group">
+          <label>Current Unit / Affiliation</label>
+          <input type="text" placeholder="e.g. SSG, Pakistan Rangers, Frontier Corps...">
+        </div>
+      </div>
+
+      <div class="fsec">Section B — Operational Background</div>
+
+      <div class="form-group">
+        <label>Preferred Wing</label>
+        <select>
+          <option value="" disabled selected>Select a wing...</option>
+          <option>W-I — Special Operations Wing</option>
+          <option>W-II — Technical Intelligence Wing</option>
+          <option>W-III — Human Intelligence Wing</option>
+          <option>W-IV — Counter-Intelligence Wing</option>
+          <option>W-V — Psychological Operations Wing</option>
+          <option>No preference — assign as needed</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Prior MILSIM or Intelligence Experience</label>
+        <textarea placeholder="Describe any prior special operations or intelligence roles held in any MILSIM group. Include group name, role held, and duration."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Weekly Availability</label>
+          <input type="text" placeholder="e.g. 10–15 hours per week">
+        </div>
+        <div class="form-group">
+          <label>Timezone</label>
+          <input type="text" placeholder="e.g. PKT (UTC+5)">
+        </div>
+      </div>
+
+      <div class="fsec">Section C — Screening Questions</div>
+
+      <div class="form-group">
+        <label>Why do you wish to join the ISI Covert Actions Division?</label>
+        <textarea placeholder="Be specific. Generic or superficial answers will result in disqualification."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Describe a scenario where you made a difficult operational decision under pressure — what was the outcome?</label>
+        <textarea placeholder="This may draw from any MILSIM, game, or real-life context."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Referral (ISI Member Name and Rank, if applicable)</label>
+        <input type="text" placeholder="e.g. Sgt. [Username] — or 'No referral'">
+      </div>
+
+      <div class="form-group">
+        <label>Additional Information (Optional)</label>
+        <textarea placeholder="Any further context, relevant skills, languages spoken, or other information for the selection board."></textarea>
+      </div>
+
+      <div class="form-footer">
+        <div class="form-notice">
+          BY SUBMITTING THIS FORM, THE APPLICANT CONFIRMS THAT ALL INFORMATION PROVIDED IS ACCURATE AND COMPLETE, AND AGREES TO ABIDE BY ALL ISI OPERATIONAL SECURITY REGULATIONS. SUBMISSION OF FALSE INFORMATION CONSTITUTES GROUNDS FOR PERMANENT DISQUALIFICATION AND REMOVAL FROM ALL AFFILIATED UNITS.
+        </div>
+        <button class="btn-submit">Submit Application</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-seal">
+      <img src="isi-seal.png" alt="ISI Seal">
+    </div>
+    <div class="footer-text">
+      INTER-SERVICES INTELLIGENCE — COVERT ACTIONS DIVISION<br>
+      THIS IS A ROBLOX MILSIM GROUP. ALL CONTENT IS ENTIRELY FICTIONAL.<br>
+      UNAUTHORISED ACCESS TO THIS PORTAL IS STRICTLY PROHIBITED.
+    </div>
+    <div class="footer-cl">
+      ◆ TOP SECRET / SCI ◆<br>
+      ISI-CAD PORTAL · 2025<br>
+      HANDLE VIA COMINT CHANNELS ONLY
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
